@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "bluefile_b3": "b3:8664cd79032905cd6d44abcb75d0bf9799e02d6a540080d232efdbde50eed9dc",
+  "manifest": {
+    "schema": 1,
+    "name": "bidama-shinsuu",
+    "version": "0.1.0",
+    "needs": {},
+    "when": "anytime",
+    "sources": {},
+    "packages": [
+      "bidamas"
+    ],
+    "runs": {},
+    "tools": [],
+    "checks": {
+      "heni-mutations": {
+        "file": "gen/heni-gate.b",
+        "inputs": [
+          "bidamas",
+          "heni"
+        ]
+      }
+    },
+    "apps": {},
+    "catalog": "bidamas/CATALOG.md",
+    "coverage": "gen/test-beside.b"
+  },
+  "sources": {}
+}
