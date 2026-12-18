@@ -238,14 +238,29 @@ def bits_not(bs)
   map((p) -> 1 - p, bs)
 end
 
+@doc """
+bit_and: The bits set in both Ints, over all 64 bits in two's complement.
+
+    bit_and(12, 5) #=> 4
+"""
 def bit_and(a, b)
   bitwise(bits_and, a, b)
 end
 
+@doc """
+bit_or: The bits set in either Int, over all 64 bits in two's complement.
+
+    bit_or(0, 0) #=> 0
+"""
 def bit_or(a, b)
   bitwise(bits_or, a, b)
 end
 
+@doc """
+bit_xor: The bits set in exactly one Int, over all 64 bits in two's complement.
+
+    bit_xor(12, 5) #=> 9
+"""
 def bit_xor(a, b)
   bitwise(bits_xor, a, b)
 end
@@ -282,10 +297,20 @@ def bit_at(n, i)
   floor(n / expt(2, i)) % 2
 end
 
+@doc """
+shift_left: The bits of a moved up n places, 0 to 63. Bits past the top are dropped: this word never raises on overflow.
+
+    shift_left(1, 10) #=> 1024
+"""
 def shift_left(n, k)
   n * expt(2, k)
 end
 
+@doc """
+shift_right: The bits of a moved down n places, 0 to 63, the sign copied in from the top.
+
+    shift_right(1, 5) #=> 0
+"""
 def shift_right(n, k)
   floor(n / expt(2, k))
 end
@@ -1368,4 +1393,48 @@ test "roman_value reads one numeral in either case"
   assert roman_value("x") == 10
   assert roman_value("M") == 1000
   assert roman_value("i") == roman_value("I")
+end
+
+@doc """
+code_point_of: a printable-ASCII character's code point (32..126) - the
+ord rung, pure blue over one table; the websocket frame codec and every
+byte-level format need it.
+
+    code_point_of("A") == 65
+
+    code_point_of("A") #=> 65
+"""
+def code_point_of(c)
+  i = position(c, ascii_table)
+  if i < 0
+    raise(:bad_option, "not a printable-ASCII character: #{c}")
+  else
+    i + 32
+  end
+end
+
+@doc """
+char_from_code: the printable-ASCII character for a code point (32..126) - the
+chr rung.
+
+    char_from_code(65) == "A"
+
+    char_from_code(65) #=> "A"
+"""
+def char_from_code(n)
+  if n < 32 or n > 126
+    raise(:bad_option, "outside printable ASCII: #{to_s(n)}")
+  else
+    ascii_table[n - 32]
+  end
+end
+
+def ascii_table()
+  chars(" !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~")
+end
+
+test "code_point_of and char_from_code invert each other over the printable range"
+  assert code_point_of("A") == 65
+  assert char_from_code(65) == "A"
+  assert char_from_code(code_point_of("~")) == "~"
 end
